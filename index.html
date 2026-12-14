@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Chan’s Room. A place where you can always find a reason to smile.">
+  <title>Chan’s Room</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+  <script>
+    const finishRoomLoading = (() => {
+      const root = document.documentElement;
+      root.classList.add('awaiting-room');
+      const notice = setTimeout(() => root.classList.add('show-room-loader'), 260);
+      const fallback = setTimeout(finish, 7000);
+
+      function finish() {
+        if (!root.classList.contains('awaiting-room')) return;
+        clearTimeout(notice);
+        clearTimeout(fallback);
+        root.classList.remove('awaiting-room', 'show-room-loader');
+        document.dispatchEvent(new Event('room-ready'));
+      }
+
+      return finish;
+    })();
+  </script>
+  <link rel="preload" as="font" href="assets/intro-demo-black-caps.otf" type="font/otf" crossorigin>
+  <link rel="preload" as="image" href="assets/figma-room-backdrop.webp" media="(min-width: 801px)">
+  <link rel="preload" as="image" href="assets/phone/figma-room-backdrop.webp" media="(max-width: 800px)">
+  <link rel="preload" as="image" href="assets/figma-chair.webp" media="(min-width: 801px)">
+  <link rel="preload" as="image" href="assets/figma-portrait.webp" media="(min-width: 801px)">
+  <link rel="stylesheet" href="room.css?v=35">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="figma-layout.css">
+  <link rel="stylesheet" href="music-trail.css?v=35">
+  <link rel="stylesheet" href="gods-menu.css?v=35">
+  <link rel="stylesheet" href="motivation.css">
+  <link rel="stylesheet" href="good-night.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="responsive.css?v=35" media="(max-width: 1100px), (max-width: 1366px) and (pointer: coarse)">
+  <script src="desktop-scale.js" defer></script>
+  <script src="room.js" defer></script>
+  <script src="sections.js" defer></script>
+  <script src="music-player.js" defer></script>
+  <script src="music-trail.js?v=35" defer></script>
+  <script src="gods-menu.js?v=35" defer></script>
+  <script src="motivation.js" defer></script>
+  <script src="good-night.js" defer></script>
+  <script src="footer.js" defer></script>
+</head>
+<body>
+  <div class="room-loader" role="status">
+    <img src="assets/loading-wolf.webp" width="133" height="224" alt="">
+    <span>Loading Chan’s Room…</span>
+    <div class="loader-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <div class="room-toolbar-anchor">
+    <div class="room-toolbar" data-room-toolbar hidden>
+      <details class="controls" data-controls>
+        <summary class="menu-toggle" aria-label="Room menu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </summary>
+        <div class="menu">
+          <a href="#room">Home</a>
+          <a href="#chan-room-player">Chan’s Room · Episodes</a>
+          <a href="#music">Music</a>
+          <a href="#follow-the-music">Follow the Music</a>
+          <a href="#gods-menu">God’s Menu</a>
+          <a href="#motivation">Motivation</a>
+          <a href="#good-night">Good Night</a>
+          <a href="#credits">Credits &amp; Contacts</a>
+          <button type="button" data-policy="copyright-policy" aria-haspopup="dialog">Copyright &amp; Credits</button>
+          <button type="button" data-policy="privacy-policy" aria-haspopup="dialog">Privacy</button>
+          <button type="button" data-replay>Replay intro</button>
+          <button type="button" data-pause aria-pressed="false">Pause ambient motion</button>
+          <p class="menu-note">Independent, non-commercial fan project.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <main class="page">
+    <section class="room" id="room" aria-labelledby="room-title">
+      <div class="scene intro">
+        <a class="room-brand" href="#credits" aria-label="About Malinka, the creator">
+          <img src="assets/footer-malinka.png" width="316" height="100" alt="Malinka">
+        </a>
+        <div class="stage backdrop" aria-hidden="true">
+          <div class="lighting">
+            <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-room-backdrop.webp"><img class="figma-room-art" src="assets/figma-room-backdrop.webp" width="1920" height="1228" alt="" fetchpriority="high"></picture>
+            <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-room-floor-shade.webp"><img class="room-shade room-shade--floor" src="assets/figma-room-floor-shade.webp" width="1919" height="754" alt=""></picture>
+            <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-room-sofa-shade.webp"><img class="room-shade room-shade--sofa" src="assets/figma-room-sofa-shade.webp" width="1919" height="282" alt=""></picture>
+            <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-room-right-shade.webp"><img class="room-shade room-shade--right" src="assets/figma-room-right-shade.webp" width="561" height="1063" alt=""></picture>
+            <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-room-center-shade.webp"><img class="room-shade room-shade--left" src="assets/figma-room-center-shade.webp" width="560" height="1063" alt=""></picture>
+            <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-floor-lamp.webp"><img class="figma-lamp figma-lamp--floor" src="assets/figma-floor-lamp.webp" alt=""></picture>
+            <div class="shade shade--floor"></div>
+          </div>
+          <div class="room-top-fade"></div>
+          <div class="lava-lamp">
+            <img src="assets/lava-lamp-cutout.webp" width="140" height="420" alt="">
+            <div class="lava-glass">
+              <div class="lava-wax">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="garland">
+            <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-garland.webp"><img class="figma-garland" src="assets/figma-garland.webp" width="1920" height="313" alt=""></picture>
+            <span class="bulb" style="--x: 2.37%; --y: 17.35%; --phase: -0.00s"></span>
+            <span class="bulb" style="--x: 5.90%; --y: 14.12%; --phase: -0.71s"></span>
+            <span class="bulb" style="--x: 9.87%; --y: 9.23%; --phase: -1.42s"></span>
+            <span class="bulb" style="--x: 13.03%; --y: 4.13%; --phase: -2.13s"></span>
+            <span class="bulb" style="--x: 19.63%; --y: 0.29%; --phase: -2.84s"></span>
+            <span class="bulb" style="--x: 22.96%; --y: 4.52%; --phase: -3.55s"></span>
+            <span class="bulb" style="--x: 26.61%; --y: 8.25%; --phase: -0.56s"></span>
+            <span class="bulb" style="--x: 30.68%; --y: 10.74%; --phase: -1.27s"></span>
+            <span class="bulb" style="--x: 36.85%; --y: 11.76%; --phase: -1.98s"></span>
+            <span class="bulb" style="--x: 41.79%; --y: 10.22%; --phase: -2.69s"></span>
+            <span class="bulb" style="--x: 45.59%; --y: 7.81%; --phase: -3.40s"></span>
+            <span class="bulb" style="--x: 48.95%; --y: 3.99%; --phase: -0.41s"></span>
+            <span class="bulb" style="--x: 51.81%; --y: 0.36%; --phase: -1.12s"></span>
+            <span class="bulb" style="--x: 57.34%; --y: 2.84%; --phase: -1.83s"></span>
+            <span class="bulb" style="--x: 60.25%; --y: 8.01%; --phase: -2.54s"></span>
+            <span class="bulb" style="--x: 63.76%; --y: 12.59%; --phase: -3.25s"></span>
+            <span class="bulb" style="--x: 67.38%; --y: 16.10%; --phase: -0.26s"></span>
+            <span class="bulb" style="--x: 71.47%; --y: 18.70%; --phase: -0.97s"></span>
+            <span class="bulb" style="--x: 75.84%; --y: 20.08%; --phase: -1.68s"></span>
+            <span class="bulb" style="--x: 80.22%; --y: 20.62%; --phase: -2.39s"></span>
+            <span class="bulb" style="--x: 84.65%; --y: 20.48%; --phase: -3.10s"></span>
+            <span class="bulb" style="--x: 88.40%; --y: 20.22%; --phase: -0.11s"></span>
+            <span class="bulb" style="--x: 92.71%; --y: 19.67%; --phase: -0.82s"></span>
+            <span class="bulb" style="--x: 98.23%; --y: 18.74%; --phase: -1.53s"></span>
+          </div>
+        </div>
+        <h1 class="title" id="room-title">
+          <span>Chan’s</span>
+          <span>Room</span>
+        </h1>
+        <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-chair.webp"><img class="traveler chair" src="assets/figma-chair.webp" width="522" height="612" draggable="false"
+          alt="A little wolf hugging a koala in a desk chair" title="Drag the chair or use the arrow keys to move it"></picture>
+        <picture><source media="(max-width: 800px)" srcset="assets/phone/figma-portrait.webp"><img class="traveler portrait" src="assets/figma-portrait.webp" width="1202" height="708" alt="Bang Chan smiling and making a peace sign"></picture>
+        <p class="tagline"><span class="tagline-source">A place where you can always find a reason to smile</span></p>
+        <div class="stage switches" data-switches hidden>
+          <button class="lamp-switch lamp-switch--floor" type="button" data-light="floor" aria-label="Floor lamp" aria-pressed="true">
+            <span aria-hidden="true" class="power-icon"></span>
+          </button>
+          <button class="lamp-switch lamp-switch--lava" type="button" data-light="lava" aria-label="Lava lamp" aria-pressed="true">
+            <span aria-hidden="true" class="power-icon"></span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+    <section class="episodes" id="chan-room-player" aria-labelledby="episode-heading">
+      <div class="screen">
+        <template data-episode-player>
+        <iframe
+          data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg"
+          title="Chan’s Room playlist on YouTube"
+          width="1320"
+          height="829"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        </template>
+        <button class="room-embed-start" type="button" aria-label="Load Chan’s Room on YouTube" hidden></button>
+        <a class="room-embed-fallback" href="https://www.youtube.com/playlist?list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg" target="_blank" rel="noopener" hidden>Open on YouTube</a>
+      </div>
+      <div class="episode-library">
+        <div class="episode-library-header">
+          <h2 id="episode-heading">Episodes</h2>
+          <a class="playlist-link" href="https://www.youtube.com/playlist?list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg" target="_blank" rel="noopener">Open playlist on YouTube</a>
+        </div>
+        <ul class="episode-list" tabindex="0" aria-label="Choose an episode">
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/playlist?list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg" aria-current="true">
+              <span class="episode-label">Full playlist</span>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=RmmT0rW6LEE&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 208</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=OaZkSlKkx60&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 207</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=BFedbo9OEJw&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 206</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=iIBhS-5NCrc&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 205</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=4hR0yZRe_8E&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 204</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=s22Z40TYQJk&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 203</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=rNFhUExhD7k&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 202</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=4B0dR0aYMt8&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 201</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=Xdobt7KTrK8&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 200</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=Rr03KEq7CEk&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 199</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=2uU-Xqb94eE&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 198</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=JEelNCfGNGE&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 197</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=XfdGJyD7bc8&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 196</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=U5Gp2G8_dpA&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 195</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=AgXBL4APDT4&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 194</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=rCUXddIJQkA&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 193</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=8HdXeEzMGhc&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 192</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=keXfW7DL-Gc&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 191</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=0uuLZHJAOjA&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 190</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=0QAKEFesFRo&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 189</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=vLX6eeda4BE&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 188</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=pabejthI260&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 187</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=x3E2eTANfvQ&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 186</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=3VcM5ZGrO6k&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 185</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=HZjzvtacQG0&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 184</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=jNm-F337lM0&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 183</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=Nj8C6v3tjBs&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 182</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=Ib8bthwbJjY&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 181</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="https://www.youtube.com/watch?v=ExY2ZrfhB24&amp;list=PL2HLJ87twWI1YFBedefq5KQSyKkfDo3Bg">
+              <span class="episode-label">Episode 180</span>
+              <img class="episode-play" data-scene-src="assets/figma-episode-play.png" width="21" height="25" alt="" loading="lazy">
+            </a>
+          </li>
+        </ul>
+        <div class="episode-navigation" aria-label="Browse episodes" hidden>
+          <button type="button" data-episode-step="-1" aria-label="Previous episodes"></button>
+          <input type="range" min="0" max="100" value="0" step="any" aria-label="Episode list position" data-episode-position>
+          <button type="button" data-episode-step="1" aria-label="Next episodes"></button>
+        </div>
+      </div>
+    </section>
+    <div class="dawn-transition">
+      <figure class="popcorn-scene">
+        <figcaption class="companion-quote popcorn-quote" data-dialogue="type">
+          <span class="quote-copy"><span class="quote-line">What could be better</span> <span class="quote-line">than rewatching your</span> <span class="quote-line">favourite episodes?</span></span>
+        </figcaption>
+        <div class="popcorn-meadow">
+          <img class="figma-meadow-shadow" data-scene-src="assets/figma-meadow-shadow.webp" width="520" height="69" loading="lazy" alt="">
+          <div class="popcorn-wolf" role="img" aria-label="Wolf Chan relaxing with a bucket of popcorn">
+            <img class="popcorn-paw popcorn-paw--rear" data-scene-src="assets/figma-popcorn-rear-paw.webp" width="102" height="151" loading="lazy" alt="">
+            <img class="popcorn-paw popcorn-paw--front" data-scene-src="assets/figma-popcorn-front-paw.webp" width="126" height="190" loading="lazy" alt="">
+            <img class="popcorn-body" data-scene-src="assets/figma-popcorn-body.webp" width="472" height="401" loading="lazy" alt="">
+          </div>
+        </div>
+      </figure>
+      <section class="music" id="music" aria-labelledby="music-heading">
+        <div class="music-sky" aria-hidden="true">
+          <span class="star" style="--x: 18.5%; --y: 19%; --size: .27rem; --tempo: 2.20s; --delay: 0.00s"></span>
+          <span class="star" style="--x: 23.6%; --y: 29%; --size: .16rem; --tempo: 2.56s; --delay: -0.37s"></span>
+          <span class="star" style="--x: 27.8%; --y: 15%; --size: .16rem; --tempo: 2.92s; --delay: -0.74s"></span>
+          <span class="star" style="--x: 28.9%; --y: 37%; --size: .16rem; --tempo: 3.28s; --delay: -1.11s"></span>
+          <span class="star" style="--x: 32.1%; --y: 24%; --size: .16rem; --tempo: 3.64s; --delay: -1.48s"></span>
+          <span class="star" style="--x: 36.7%; --y: 15.5%; --size: .16rem; --tempo: 4.00s; --delay: -1.85s"></span>
+          <span class="star" style="--x: 39.8%; --y: 31%; --size: .27rem; --tempo: 4.36s; --delay: -2.22s"></span>
+          <span class="star" style="--x: 44%; --y: 20%; --size: .16rem; --tempo: 2.20s; --delay: -2.59s"></span>
+          <span class="star" style="--x: 47.4%; --y: 26%; --size: .16rem; --tempo: 2.56s; --delay: -2.96s"></span>
+          <span class="star" style="--x: 53.3%; --y: 14.5%; --size: .16rem; --tempo: 2.92s; --delay: -3.33s"></span>
+          <span class="star" style="--x: 55.9%; --y: 29%; --size: .16rem; --tempo: 3.28s; --delay: -3.70s"></span>
+          <span class="star" style="--x: 59.1%; --y: 20%; --size: .16rem; --tempo: 3.64s; --delay: -4.07s"></span>
+          <span class="star" style="--x: 62%; --y: 32%; --size: .27rem; --tempo: 4.00s; --delay: -4.44s"></span>
+          <span class="star" style="--x: 65.7%; --y: 16%; --size: .16rem; --tempo: 4.36s; --delay: -4.81s"></span>
+          <span class="star" style="--x: 69.9%; --y: 28%; --size: .16rem; --tempo: 2.20s; --delay: -5.18s"></span>
+          <span class="star" style="--x: 72.5%; --y: 13.8%; --size: .16rem; --tempo: 2.56s; --delay: -5.55s"></span>
+          <span class="star" style="--x: 73.9%; --y: 38%; --size: .16rem; --tempo: 2.92s; --delay: -5.92s"></span>
+          <span class="star" style="--x: 76.9%; --y: 23%; --size: .16rem; --tempo: 3.28s; --delay: -6.29s"></span>
+          <span class="star" style="--x: 79.4%; --y: 16.5%; --size: .27rem; --tempo: 3.64s; --delay: -6.66s"></span>
+          <span class="star" style="--x: 80.8%; --y: 34%; --size: .16rem; --tempo: 4.00s; --delay: -7.03s"></span>
+          <span class="star" style="--x: 84%; --y: 28.8%; --size: .16rem; --tempo: 4.36s; --delay: -7.40s"></span>
+          <span class="star" style="--x: 86.2%; --y: 41%; --size: .16rem; --tempo: 2.20s; --delay: -7.77s"></span>
+          <span class="star" style="--x: 88.3%; --y: 31%; --size: .16rem; --tempo: 2.56s; --delay: -8.14s"></span>
+          <span class="star" style="--x: 14.8%; --y: 38.5%; --size: .16rem; --tempo: 2.92s; --delay: -8.51s"></span>
+          <span class="star" style="--x: 26%; --y: 42%; --size: .27rem; --tempo: 3.28s; --delay: -8.88s"></span>
+          <span class="star" style="--x: 48.5%; --y: 43%; --size: .16rem; --tempo: 3.64s; --delay: -9.25s"></span>
+          <span class="star" style="--x: 56%; --y: 41%; --size: .16rem; --tempo: 4.00s; --delay: -9.62s"></span>
+          <span class="star" style="--x: 70.2%; --y: 43%; --size: .16rem; --tempo: 4.36s; --delay: -9.99s"></span>
+          <span class="star" style="--x: 76.4%; --y: 48%; --size: .16rem; --tempo: 2.20s; --delay: -10.36s"></span>
+          <span class="comet"></span>
+        </div>
+        <h2 id="music-heading">Music</h2>
+        <div class="music-player">
+          <div class="music-media">
+            <template data-music-video>
+            <iframe
+              title="Sunshine by Stray Kids on YouTube"
+              data-src="https://www.youtube-nocookie.com/embed/MsCFvUEIEiM?fs=0"
+              width="295"
+              height="247"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="autoplay; encrypted-media; picture-in-picture 'none'; fullscreen 'none'"></iframe>
+            </template>
+            <button class="room-embed-start" type="button" aria-label="Load music on YouTube" hidden></button>
+            <a class="room-embed-fallback" href="https://www.youtube.com/watch?v=MsCFvUEIEiM" target="_blank" rel="noopener" hidden>Open on YouTube</a>
+          </div>
+          <div class="music-controls" data-music-controls>
+            <p class="music-track" aria-live="polite" aria-atomic="true">
+              <a class="track-title" data-track-title href="https://music.youtube.com/watch?v=MsCFvUEIEiM" target="_blank" rel="noopener">Sunshine</a>
+              <span> - Stray Kids</span>
+            </p>
+            <div class="music-toolbar">
+              <button type="button" class="track-control" data-track-step="-1" aria-label="Previous track">
+                <img data-scene-src="assets/figma-music-back-1.png" width="29" height="33" alt=""><img data-scene-src="assets/figma-music-back-1.png" width="29" height="33" alt="">
+              </button>
+              <button type="button" class="track-control track-control--transport" data-track-toggle aria-label="Play">
+                <img data-scene-src="assets/figma-music-play.png" width="29" height="33" alt="">
+              </button>
+              <button type="button" class="track-control" data-track-step="1" aria-label="Next track">
+                <img data-scene-src="assets/figma-music-play.png" width="29" height="33" alt=""><img data-scene-src="assets/figma-music-play.png" width="29" height="33" alt="">
+              </button>
+            </div>
+            <input class="track-seek" type="range" min="0" max="1" step="0.1" value="0" data-track-seek aria-label="Track position" disabled>
+            <p class="music-status" data-music-status role="status" hidden></p>
+          </div>
+        </div>
+        <a class="playlist-link music-profile" href="https://music.youtube.com/@straykids" target="_blank" rel="noopener">Stray Kids on YouTube Music</a>
+        <div class="music-companion-space">
+          <figure class="music-companion">
+            <figcaption class="companion-quote music-quote" data-dialogue><span class="quote-line"><span class="music-quote-intro">Stop..Relax..</span> And listen..</span> <span class="quote-line">What does warmth sound</span> <span class="quote-line">like to you?</span></figcaption>
+            <div class="headphones-wolf" role="img" aria-label="Wolf Chan listening to music at dawn">
+              <img class="headphones-body" data-scene-src="assets/figma-headphones-body.webp" width="514" height="268" loading="lazy" alt="">
+              <img class="headphones-head" data-scene-src="assets/figma-headphones-head.webp" width="500" height="455" loading="lazy" alt="">
+            </div>
+          </figure>
+        </div>
+        <script type="application/json" data-tracks>[{"id":"MsCFvUEIEiM","title":"Sunshine"},{"id":"RrFn_KJn7Rk","title":"Youtiful"},{"id":"wGsYHSBbVV4","title":"The View"},{"id":"39MJ-Ll6iNk","title":"Mixtape: OH"}]</script>
+      </section>
+    </div>
+    <section class="music-trail" id="follow-the-music" aria-labelledby="trail-heading">
+      <h2 id="trail-heading">Follow the Music</h2>
+      <div class="trail-art">
+      <img class="trail-board" data-scene-src="assets/figma-trail-board.webp" data-phone-src="assets/phone/figma-trail-board.webp" width="1440" height="810" loading="lazy" alt="">
+      <div class="garland trail-garland" aria-hidden="true">
+        <img class="figma-garland" data-scene-src="assets/figma-trail-garland.webp" data-phone-src="assets/phone/figma-trail-garland.webp" width="1920" height="391" loading="lazy" alt="">
+        <div class="trail-garland-lights">
+          <span class="bulb" style="--x: 2.37%; --y: 70.02%; --phase: -0.00s"></span>
+          <span class="bulb" style="--x: 5.90%; --y: 60.72%; --phase: -0.71s"></span>
+          <span class="bulb" style="--x: 9.87%; --y: 46.60%; --phase: -1.42s"></span>
+          <span class="bulb" style="--x: 13.02%; --y: 31.99%; --phase: -2.13s"></span>
+          <span class="bulb" style="--x: 15.70%; --y: 16.17%; --phase: -2.84s"></span>
+          <span class="bulb" style="--x: 19.64%; --y: 20.15%; --phase: -3.55s"></span>
+          <span class="bulb" style="--x: 22.96%; --y: 33.07%; --phase: -0.56s"></span>
+          <span class="bulb" style="--x: 26.61%; --y: 43.82%; --phase: -1.27s"></span>
+          <span class="bulb" style="--x: 30.69%; --y: 50.97%; --phase: -1.98s"></span>
+          <span class="bulb" style="--x: 36.84%; --y: 53.96%; --phase: -2.69s"></span>
+          <span class="bulb" style="--x: 41.79%; --y: 49.49%; --phase: -3.40s"></span>
+          <span class="bulb" style="--x: 45.59%; --y: 42.52%; --phase: -0.41s"></span>
+          <span class="bulb" style="--x: 48.94%; --y: 31.56%; --phase: -1.12s"></span>
+          <span class="bulb" style="--x: 51.81%; --y: 20.52%; --phase: -1.83s"></span>
+          <span class="bulb" style="--x: 55.46%; --y: 15.08%; --phase: -2.54s"></span>
+          <span class="bulb" style="--x: 57.34%; --y: 28.18%; --phase: -3.25s"></span>
+          <span class="bulb" style="--x: 60.26%; --y: 43.11%; --phase: -0.26s"></span>
+          <span class="bulb" style="--x: 63.76%; --y: 56.33%; --phase: -0.97s"></span>
+          <span class="bulb" style="--x: 67.38%; --y: 66.40%; --phase: -1.68s"></span>
+          <span class="bulb" style="--x: 71.47%; --y: 73.91%; --phase: -2.39s"></span>
+          <span class="bulb" style="--x: 75.84%; --y: 77.91%; --phase: -3.10s"></span>
+          <span class="bulb" style="--x: 80.21%; --y: 79.42%; --phase: -0.11s"></span>
+          <span class="bulb" style="--x: 84.65%; --y: 79.11%; --phase: -0.82s"></span>
+          <span class="bulb" style="--x: 88.40%; --y: 78.32%; --phase: -1.53s"></span>
+          <span class="bulb" style="--x: 92.71%; --y: 76.70%; --phase: -2.24s"></span>
+          <span class="bulb" style="--x: 98.23%; --y: 74.01%; --phase: -2.95s"></span>
+        </div>
+      </div>
+      <div class="trail-dust" aria-hidden="true">
+        <span style="--x: 5%; --y: 18%; --phase: -6s"></span>
+        <span style="--x: 24%; --y: 16%; --phase: -3s"></span>
+        <span style="--x: 40%; --y: 13%; --phase: -8s"></span>
+        <span style="--x: 59%; --y: 10%; --phase: -1s"></span>
+        <span style="--x: 64%; --y: 22%; --phase: -5s"></span>
+        <span style="--x: 89%; --y: 17%; --phase: -9s"></span>
+        <span style="--x: 95%; --y: 38%; --phase: -4s"></span>
+        <span style="--x: 4%; --y: 48%; --phase: -8s"></span>
+        <span style="--x: 26%; --y: 50%; --phase: -2s"></span>
+        <span style="--x: 56%; --y: 57%; --phase: -6s"></span>
+        <span style="--x: 66%; --y: 66%; --phase: -10s"></span>
+        <span style="--x: 94%; --y: 68%; --phase: -7s"></span>
+      </div>
+      <nav class="trail-cards" aria-label="Episodes featured on the music wall">
+        <a class="trail-card" href="https://youtu.be/ExY2ZrfhB24" target="_blank" rel="noopener" style="--x: 8.398%; --y: 20.556%; --w: 14.518%; --h: 30.124%; --board-size: 688.800% 331.961%; --board-position: 9.824% 29.418%; --shape: polygon(evenodd, 0.000% 2.683%, 96.307% 0.000%, 100.000% 97.317%, 3.693% 100.000%, 0.000% 2.683%, 3.869% 99.995%, 3.713% 99.647%, 35.826% 89.081%, 40.264% 98.981%, 3.869% 99.995%, 0.000% 2.683%, 81.041% 26.333%, 97.449% 30.086%, 98.915% 68.738%, 69.899% 62.102%, 81.041% 26.333%, 0.000% 2.683%)">
+          <span class="trail-card-title">Episode 180</span>
+          <span class="trail-card-tracks">Stray Kids — Give Me Your TMI, SUPER BOARD, CHILL, 3RACHA, TASTE, Can’t Stop, CIRCUS (Korean ver.). Seungmin — Close to You.</span>
+        </a>
+        <a class="trail-card" href="https://youtu.be/Nj8C6v3tjBs" target="_blank" rel="noopener" style="--x: 24.784%; --y: 23.948%; --w: 15.770%; --h: 21.607%; --board-size: 634.115% 462.813%; --board-position: 29.424% 30.549%; --shape: polygon(evenodd, 7.805% 0.000%, 100.000% 14.104%, 92.195% 100.000%, 0.000% 85.896%, 7.805% 0.000%, 94.754% 71.845%, 82.943% 30.050%, 99.256% 22.289%, 94.754% 71.845%, 7.805% 0.000%, 93.571% 84.858%, 93.179% 89.175%, 90.928% 99.806%, 50.780% 93.664%, 55.516% 71.294%, 93.571% 84.858%, 7.805% 0.000%)">
+          <span class="trail-card-title">Episode 182</span>
+          <span class="trail-card-tracks">DAY6 — You Were Beautiful. 3RACHA — HEYDAY.</span>
+        </a>
+        <a class="trail-card" href="https://youtu.be/jNm-F337lM0" target="_blank" rel="noopener" style="--x: 28.938%; --y: 50.985%; --w: 15.903%; --h: 23.614%; --board-size: 628.812% 423.478%; --board-position: 34.410% 66.747%; --shape: polygon(evenodd, 8.577% 0.000%, 100.000% 12.905%, 91.423% 100.000%, 0.000% 87.095%, 8.577% 0.000%, 7.431% 11.638%, 8.006% 11.515%, 12.448% 41.192%, 4.349% 42.929%, 7.431% 11.638%, 8.577% 0.000%, 0.000% 87.095%, 1.805% 68.761%, 13.106% 68.761%, 13.106% 87.707%, 4.333% 87.707%, 0.000% 87.095%, 8.577% 0.000%)">
+          <span class="trail-card-title">Episode 183</span>
+          <span class="trail-card-tracks">Xdinary Heroes — Zzz.., Hair Cut, Lunatic, Crack in the mirror, Ghost, X-MAS.</span>
+        </a>
+        <a class="trail-card" href="https://youtu.be/HZjzvtacQG0" target="_blank" rel="noopener" style="--x: 43.291%; --y: 12.167%; --w: 16.952%; --h: 27.231%; --board-size: 589.901% 367.229%; --board-position: 52.128% 16.720%; --shape: polygon(evenodd, 0.000% 20.189%, 84.415% 0.000%, 100.000% 79.811%, 15.585% 100.000%, 0.000% 20.189%, 6.139% 51.626%, 6.331% 51.548%, 18.633% 88.682%, 13.761% 90.659%, 6.139% 51.626%, 0.000% 20.189%, 84.144% 83.603%, 81.363% 66.427%, 96.789% 63.367%, 100.000% 79.811%, 84.144% 83.603%, 0.000% 20.189%)">
+          <span class="trail-card-title">Episode 184</span>
+          <span class="trail-card-tracks">J.Y. Park — Groove Back. TWICE — I CAN’T STOP ME. DAY6 — You Were Beautiful. DAY6 (Even of Day) — Where the sea sleeps.</span>
+        </a>
+        <a class="trail-card" href="https://youtu.be/x3E2eTANfvQ" target="_blank" rel="noopener" style="--x: 65.613%; --y: 14.873%; --w: 16.004%; --h: 25.129%; --board-size: 624.844% 397.947%; --board-position: 78.114% 19.865%; --shape: polygon(evenodd, 9.151% 0.000%, 100.000% 12.127%, 90.849% 100.000%, 0.000% 87.873%, 9.151% 0.000%, 4.063% 88.415%, 3.218% 85.806%, 49.097% 66.760%, 58.462% 95.677%, 4.063% 88.415%, 9.151% 0.000%, 86.092% 36.994%, 97.655% 34.647%, 93.330% 76.178%, 92.327% 76.382%, 86.092% 36.994%, 9.151% 0.000%)">
+          <span class="trail-card-title">Episode 186</span>
+          <span class="trail-card-tracks">NiziU — Blue Moon. ITZY — Cheshire. 3RACHA — HEYDAY. Stray Kids — Winter Falls, 24 to 25.</span>
+        </a>
+        <a class="trail-card" href="https://youtu.be/JEelNCfGNGE" target="_blank" rel="noopener" style="--x: 72.964%; --y: 40.985%; --w: 16.257%; --h: 28.942%; --board-size: 615.120% 345.519%; --board-position: 87.128% 57.678%; --shape: polygon(evenodd, 10.564% 0.000%, 100.000% 10.529%, 89.436% 100.000%, 0.000% 89.471%, 10.564% 0.000%, 9.039% 12.914%, 17.576% 12.914%, 17.576% 28.052%, 7.252% 28.052%, 9.039% 12.914%, 10.564% 0.000%, 78.523% 98.715%, 78.523% 76.259%, 92.239% 76.259%, 89.436% 100.000%, 78.523% 98.715%, 10.564% 0.000%)">
+          <span class="trail-card-title">Episode 197</span>
+          <span class="trail-card-tracks">KARA — WHEN I MOVE. TAEYANG feat. Jimin — VIBE. TAEYANG — Eyes, Nose, Lips. BSS feat. Lee Young Ji — Fighting. HAN — VOLCANO. Stray Kids — CASE 143.</span>
+        </a>
+        <a class="trail-card" href="https://youtu.be/rNFhUExhD7k" target="_blank" rel="noopener" style="--x: 59.088%; --y: 61.842%; --w: 17.391%; --h: 30.258%; --board-size: 575.010% 330.491%; --board-position: 71.527% 88.673%; --shape: polygon(evenodd, 0.000% 18.901%, 82.123% 0.000%, 100.000% 81.099%, 17.877% 100.000%, 0.000% 18.901%, 85.205% 84.505%, 89.910% 50.317%, 93.323% 50.807%, 100.000% 81.099%, 85.205% 84.505%, 0.000% 18.901%)">
+          <span class="trail-card-title">Episode 202</span>
+          <span class="trail-card-tracks">NMIXX — Young, Dumb, Stupid. TWICE — SET ME FREE. Stray Kids — THE SOUND, Battle Ground, Lost Me, DLMLU, Novel, There.</span>
+        </a>
+        <a class="trail-card" href="https://youtu.be/BFedbo9OEJw" target="_blank" rel="noopener" style="--x: 36.579%; --y: 67.138%; --w: 16.883%; --h: 22.019%; --board-size: 592.312% 454.153%; --board-position: 44.009% 86.095%; --shape: polygon(evenodd, 0.000% 26.998%, 87.937% 0.000%, 100.000% 73.002%, 12.063% 100.000%, 0.000% 26.998%, 78.570% 79.581%, 78.570% 38.651%, 94.324% 38.651%, 100.000% 73.002%, 78.570% 79.581%, 0.000% 26.998%, 85.058% 0.884%, 82.486% 13.645%, 64.918% 7.067%, 85.058% 0.884%, 0.000% 26.998%)">
+          <span class="trail-card-title">Episode 206</span>
+          <span class="trail-card-tracks">Hyunjin — ice.cream.</span>
+        </a>
+        <a class="trail-card" href="https://youtu.be/RmmT0rW6LEE" target="_blank" rel="noopener" style="--x: 5.381%; --y: 58.619%; --w: 16.883%; --h: 22.019%; --board-size: 592.312% 454.153%; --board-position: 6.474% 75.171%; --shape: polygon(0.000% 26.998%, 87.937% 0.000%, 100.000% 73.002%, 12.063% 100.000%)">
+          <span class="trail-card-title">Episode 208</span>
+          <span class="trail-card-tracks">SEVENTEEN — Super (손오공).</span>
+        </a>
+      </nav>
+      <div class="trail-wolf" aria-hidden="true">
+        <div class="trail-arm-slot">
+          <div class="trail-arm">
+            <span class="trail-beam"></span>
+            <img data-scene-src="assets/figma-trail-arm.webp" width="186" height="195" loading="lazy" alt="">
+          </div>
+        </div>
+        <img class="trail-body" data-scene-src="assets/figma-trail-body.webp" width="483" height="384" loading="lazy" alt="">
+        <img class="trail-head" data-scene-src="assets/figma-trail-head.webp" width="435" height="446" loading="lazy" alt="">
+      </div>
+      </div>
+    </section>
+    <section class="gods-menu" id="gods-menu" aria-labelledby="gods-heading" aria-describedby="gods-instructions">
+      <h2 id="gods-heading" tabindex="-1">God’s Menu</h2>
+      <p id="gods-instructions">Drag a dish to Wolf Chan, or select it and tap his mouth.</p>
+      <div class="gods-art">
+      <img class="gods-kitchen" data-scene-src="assets/gods-menu/kitchen.webp" data-phone-src="assets/phone/gods-menu/kitchen.webp" loading="lazy" alt="">
+      <div class="gods-kitchen-fade" aria-hidden="true"></div>
+      <div class="gods-fireflies" aria-hidden="true">
+        <span style="--x: 154; --y: 605; --phase: -2s"></span>
+        <span style="--x: 334; --y: 469; --phase: -5s"></span>
+        <span style="--x: 465; --y: 754; --phase: -3s"></span>
+        <span style="--x: 624; --y: 590; --phase: -1s"></span>
+        <span style="--x: 783; --y: 521; --phase: -6s"></span>
+        <span style="--x: 1121; --y: 675; --phase: -3.5s"></span>
+        <span style="--x: 1285; --y: 528; --phase: -6.5s"></span>
+        <span style="--x: 1462; --y: 806; --phase: -4s"></span>
+        <span style="--x: 1590; --y: 601; --phase: -2.5s"></span>
+        <span style="--x: 1725; --y: 727; --phase: -5.5s"></span>
+      </div>
+      <img class="gods-wolf" data-gods-wolf data-scene-src="assets/gods-menu/wolf-idle.webp" width="745" height="745" loading="lazy" alt="Wolf Chan at the kitchen table">
+      <img class="gods-table" data-scene-src="assets/gods-menu/table.webp" data-phone-src="assets/phone/gods-menu/table.webp" width="1920" height="250" loading="lazy" alt="">
+      <div class="gods-table-fade" aria-hidden="true"></div>
+      <div class="gods-dishes" role="group" aria-label="Dishes for Wolf Chan">
+        <button type="button" class="gods-dish" data-dish="noodles" aria-label="Spicy Buldak noodles" aria-pressed="false" style="--x: 322; --y: 974; --w: 182.85; --h: 178.13"><img data-scene-src="assets/gods-menu/noodles.webp" loading="lazy" draggable="false" alt=""></button>
+        <button type="button" class="gods-dish" data-dish="burger" aria-label="Pineapple burger" aria-pressed="false" style="--x: 539; --y: 991; --w: 176; --h: 187"><img data-scene-src="assets/gods-menu/burger.webp" loading="lazy" draggable="false" alt=""></button>
+        <button type="button" class="gods-dish" data-dish="fries" aria-label="French fries" aria-pressed="false" style="--x: 1333; --y: 974; --w: 165; --h: 209"><img data-scene-src="assets/gods-menu/fries.webp" loading="lazy" draggable="false" alt=""></button>
+        <button type="button" class="gods-dish" data-dish="curry" aria-label="Mom’s curry" aria-pressed="false" style="--x: 1479; --y: 993; --w: 221; --h: 214"><img data-scene-src="assets/gods-menu/curry.webp" loading="lazy" draggable="false" alt=""></button>
+        <button type="button" class="gods-dish" data-dish="pavlova" aria-label="Pavlova" aria-pressed="false" style="--x: 1005; --y: 1008; --w: 199; --h: 197"><img data-scene-src="assets/gods-menu/pavlova.webp" loading="lazy" draggable="false" alt=""></button>
+        <button type="button" class="gods-dish" data-dish="pancakes" aria-label="Pancakes" aria-pressed="false" style="--x: 1164; --y: 987; --w: 231; --h: 271"><img data-scene-src="assets/gods-menu/pancakes.webp" loading="lazy" draggable="false" alt=""></button>
+        <button type="button" class="gods-dish" data-dish="steak" aria-label="Steak" aria-pressed="false" style="--x: 627; --y: 1103; --w: 257; --h: 184"><img data-scene-src="assets/gods-menu/steak.webp" loading="lazy" draggable="false" alt=""></button>
+        <button type="button" class="gods-dish" data-dish="juice" aria-label="Pineapple juice" aria-pressed="false" style="--x: 410; --y: 977; --w: 149; --h: 250"><img data-scene-src="assets/gods-menu/juice.webp" loading="lazy" draggable="false" alt=""></button>
+      </div>
+      <button type="button" class="gods-mouth" data-gods-mouth aria-label="Feed the selected dish to Wolf Chan" disabled></button>
+      </div>
+      <div class="gods-speech" data-gods-speech hidden><p></p></div>
+      <div class="gods-popup" data-gods-popup role="dialog" aria-label="Wolf Chan’s video reaction" hidden>
+        <video controls playsinline preload="none" hidden></video>
+        <img class="gods-poster" alt="" hidden>
+        <p class="gods-video-status" hidden></p>
+        <button type="button" class="gods-close" data-gods-close aria-label="Close video reaction"><img data-scene-src="assets/gods-menu/close.png" width="23" height="23" alt=""></button>
+      </div>
+      <p class="gods-status" data-gods-status role="status"></p>
+    </section>
+    <section class="motivation" id="motivation" aria-labelledby="motivation-heading">
+      <h2 id="motivation-heading" aria-label="Motivation">M..MMMotivation</h2>
+      <img class="motivation-gym" data-scene-src="assets/motivation/gym.webp" data-phone-src="assets/phone/motivation/gym.webp" width="1920" height="743" loading="lazy" alt="">
+      <img class="motivation-gym-top" data-scene-src="assets/motivation/gym-top.webp" data-phone-src="assets/phone/motivation/gym-top.webp" width="1920" height="131" loading="lazy" alt="">
+      <div class="motivation-light" aria-hidden="true"></div>
+      <ol class="motivation-track" id="motivation-clips" aria-label="Training clips" data-motivation-track></ol>
+      <div class="motivation-nav" aria-label="Browse training clips">
+        <button type="button" data-motivation-step="-1" aria-label="Previous workout clip" aria-controls="motivation-clips" disabled>
+          <img data-scene-src="assets/motivation/arrow-prev.webp" alt="" loading="lazy" draggable="false">
+        </button>
+        <button type="button" data-motivation-step="1" aria-label="Next workout clip" aria-controls="motivation-clips" disabled>
+          <img data-scene-src="assets/motivation/arrow-prev.webp" alt="" loading="lazy" draggable="false">
+        </button>
+      </div>
+      <div class="motivation-wolf" role="img" aria-label="Wolf Chan holding dumbbells">
+        <img class="motivation-wolf-still" data-scene-src="assets/motivation/wolf.webp" width="383" height="618" loading="lazy" alt="">
+        <img class="motivation-wolf-motion" data-scene-src="assets/motivation/wolf.gif" width="313" height="627" loading="lazy" alt="">
+      </div>
+      <div class="motivation-quote" data-motivation-quote aria-live="polite">Alright, mate. Time to get moving!</div>
+      <p class="motivation-status" data-motivation-status role="status" hidden></p>
+      <template data-motivation-slide>
+        <li class="motivation-slide">
+          <div class="motivation-card">
+            <img class="motivation-poster" width="366" height="616" alt="" loading="lazy" draggable="false">
+            <video preload="none" playsinline disablepictureinpicture disableremoteplayback hidden></video>
+            <button type="button" class="motivation-play"></button>
+          </div>
+        </li>
+      </template>
+    </section>
+    <section class="night-room" id="good-night" aria-label="Good Night" data-pose="awake">
+      <button type="button" class="night-bed-control" data-bedtime aria-label="Tuck Wolf Chan in"></button>
+      <div class="night-visual" aria-hidden="true">
+        <img class="night-backdrop" data-scene-src="assets/good-night/room.webp" width="1920" height="1080" loading="lazy" alt="">
+        <div class="night-lamp-dim" aria-hidden="true"></div>
+        <div class="night-top-fade" aria-hidden="true"></div>
+        <div class="night-stars" aria-hidden="true">
+          <span style="--x: 1741px; --y: 115px; --phase: -2.2s"></span>
+          <span style="--x: 1779px; --y: 91px; --phase: -.8s"></span>
+          <span style="--x: 1889px; --y: 155px; --phase: -3.1s"></span>
+          <span style="--x: 1856px; --y: 218px; --phase: -1.5s"></span>
+          <span style="--x: 1735px; --y: 248px; --phase: -3.7s"></span>
+          <span style="--x: 1796px; --y: 294px; --phase: -2.7s"></span>
+          <span style="--x: 1764px; --y: 362px; --phase: -1.1s"></span>
+          <span style="--x: 1901px; --y: 377px; --phase: -2.5s"></span>
+          <span style="--x: 1870px; --y: 433px; --phase: -4.2s"></span>
+        </div>
+        <div class="night-panel" aria-hidden="true">
+          <img data-scene-src="assets/good-night/panel.webp" width="430" height="215" loading="lazy" alt="">
+          <span style="--tile: polygon(83px 107px, 43px 175px, 123px 175px); --phase: 0s"></span>
+          <span style="--tile: polygon(94px 107px, 167px 107px, 131px 172px); --phase: .65s"></span>
+          <span style="--tile: polygon(130px 34px, 91px 101px, 170px 101px); --phase: 1.3s"></span>
+          <span style="--tile: polygon(173px 109px, 134px 175px, 210px 175px); --phase: 1.95s"></span>
+          <span style="--tile: polygon(178px 107px, 253px 107px, 215px 171px); --phase: 2.6s"></span>
+          <span style="--tile: polygon(258px 109px, 220px 175px, 298px 175px); --phase: 3.25s"></span>
+          <span style="--tile: polygon(299px 34px, 260px 101px, 338px 101px); --phase: 3.9s"></span>
+          <span style="--tile: polygon(263px 107px, 338px 107px, 301px 173px); --phase: 4.55s"></span>
+          <span style="--tile: polygon(346px 109px, 305px 175px, 384px 175px); --phase: 5.2s"></span>
+        </div>
+        <img class="night-shadow" data-scene-src="assets/good-night/shadow.webp" width="646" height="301" loading="lazy" alt="">
+        <img class="night-bed" data-scene-src="assets/good-night/bed.webp" width="1366" height="586" loading="lazy" alt="">
+        <div class="night-poses" aria-hidden="true">
+          <img data-scene-src="assets/good-night/awake.webp" data-night-pose="awake" width="1905" height="523" loading="lazy" alt="">
+          <img data-scene-src="assets/good-night/yawn.webp" data-night-pose="yawn" width="1905" height="523" loading="lazy" alt="">
+          <img data-scene-src="assets/good-night/rub.webp" data-night-pose="rub" width="1905" height="523" loading="lazy" alt="">
+          <img data-scene-src="assets/good-night/sleep.webp" data-night-pose="sleep" width="1905" height="523" loading="lazy" alt="">
+        </div>
+      </div>
+      <div class="night-bottom-fade" aria-hidden="true"></div>
+      <h2 class="night-title" data-night-title hidden><span>Good</span> <span>Night</span></h2>
+      <p class="night-dialogue" data-night-dialogue role="status" hidden>Oh..<br>I’m kind<br>of tired.</p>
+      <button type="button" class="lamp-switch night-lamp-control" data-night-light="lamp" aria-label="Bedside lamp" aria-pressed="true">
+        <span class="power-icon" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="lamp-switch night-panel-control" data-night-light="panel" aria-label="Triangle light panel" aria-pressed="true">
+        <span class="power-icon" aria-hidden="true"></span>
+      </button>
+    </section>
+    <footer class="site-footer" id="credits" aria-label="Credits and contacts">
+      <div class="footer-divider" aria-hidden="true"></div>
+      <div class="footer-stars" aria-hidden="true">
+        <span style="--x: 6%; --y: 31%; --phase: -2s"></span>
+        <span style="--x: 14%; --y: 19%; --phase: -8s"></span>
+        <span style="--x: 17%; --y: 60%; --phase: -4s"></span>
+        <span style="--x: 31%; --y: 67%; --phase: -6s"></span>
+        <span style="--x: 43%; --y: 29%; --phase: -9s"></span>
+        <span style="--x: 48%; --y: 69%; --phase: -3s"></span>
+        <span style="--x: 57%; --y: 16%; --phase: -5s"></span>
+        <span style="--x: 73%; --y: 25%; --phase: -1s"></span>
+        <span style="--x: 77%; --y: 48%; --phase: -7s"></span>
+        <span style="--x: 88%; --y: 34%; --phase: -2s"></span>
+        <span style="--x: 92%; --y: 64%; --phase: -8s"></span>
+        <span style="--x: 95%; --y: 20%; --phase: -6s"></span>
+      </div>
+      <div class="lava-lamp">
+        <img data-scene-src="assets/lava-lamp-cutout.webp" width="140" height="420" alt="" loading="lazy">
+        <div class="lava-glass" aria-hidden="true">
+          <div class="lava-wax"><span></span><span></span><span></span></div>
+        </div>
+        <button type="button" class="lamp-switch footer-lamp-switch" data-footer-lamp aria-label="Footer lava lamp" aria-pressed="true">
+          <span class="power-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="footer-farewell">
+        <h2>Until we meet again.</h2>
+        <p>Thank you for spending a little time here.</p>
+      </div>
+      <div class="footer-support">
+        <h3>Keep supporting Stray Kids</h3>
+        <ul class="footer-socials">
+          <li><a href="https://www.instagram.com/realstraykids" target="_blank" rel="noopener noreferrer" aria-label="Stray Kids on Instagram"><img data-scene-src="assets/footer-instagram.png" width="48" height="48" alt="" loading="lazy"></a></li>
+          <li><a href="https://www.tiktok.com/@jypestraykids" target="_blank" rel="noopener noreferrer" aria-label="Stray Kids on TikTok"><img data-scene-src="assets/footer-tiktok.png" width="48" height="48" alt="" loading="lazy"></a></li>
+          <li><a href="https://www.youtube.com/c/StrayKids" target="_blank" rel="noopener noreferrer" aria-label="Stray Kids on YouTube"><img data-scene-src="assets/footer-youtube.png" width="48" height="48" alt="" loading="lazy"></a></li>
+          <li><a href="https://x.com/Stray_Kids" target="_blank" rel="noopener noreferrer" aria-label="Stray Kids on X"><img data-scene-src="assets/footer-x.png" width="48" height="48" alt="" loading="lazy"></a></li>
+          <li><a href="https://www.facebook.com/JYPEStrayKids/" target="_blank" rel="noopener noreferrer" aria-label="Stray Kids on Facebook"><img data-scene-src="assets/footer-facebook.png" width="48" height="48" alt="" loading="lazy"></a></li>
+          <li><a href="https://straykids.jype.com/" target="_blank" rel="noopener noreferrer" aria-label="Stray Kids official website"><img data-scene-src="assets/footer-website.png" width="48" height="48" alt="" loading="lazy"></a></li>
+        </ul>
+      </div>
+      <div class="footer-creator">
+        <img class="footer-logo" data-scene-src="assets/footer-malinka.png" width="316" height="100" alt="Malinka" loading="lazy">
+        <p>Concept, artwork &amp; design</p>
+        <div class="footer-policies">
+          <button type="button" data-policy="copyright-policy" aria-haspopup="dialog">Copyright &amp; Credits</button>
+          <button type="button" data-policy="privacy-policy" aria-haspopup="dialog">Privacy</button>
+        </div>
+        <a class="footer-creator-social" href="https://www.instagram.com/art_malinka_mrr?gwpx=dms1aDBnbnNxbTA3&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Malinka on Instagram"><img data-scene-src="assets/footer-instagram.png" width="48" height="48" alt="" loading="lazy"></a>
+      </div>
+      <div class="footer-legal">
+        <p>An independent, non-commercial fan project dedicated to Bang Chan and Stray Kids. All third-party materials belong to their respective rights holders.</p>
+        <p>© 2026 Malinka</p>
+      </div>
+    </footer>
+  </main>
+  <dialog class="policy-dialog" id="copyright-policy" aria-labelledby="copyright-title">
+    <form method="dialog">
+      <button class="policy-close" aria-label="Close copyright and credits" autofocus>×</button>
+    </form>
+    <h2 id="copyright-title">Copyright &amp; Credits</h2>
+    <h3>About this project</h3>
+    <p>Chan's Room is an independent, non-commercial fan project created by Malinka with love and appreciation for Bang Chan, Stray Kids and Stay.</p>
+    <p>This project is not affiliated with, endorsed by or officially associated with Bang Chan, Stray Kids or JYP Entertainment.</p>
+    <h3>Original artwork &amp; design</h3>
+    <p>© 2026 Malinka. All rights reserved in my original creative work.</p>
+    <p>Please do not copy, reproduce, redistribute or reupload my original illustrations, website design or animations without prior permission, except as permitted by applicable law. Sharing a link to this website is always welcome.</p>
+    <h3>Third-party content</h3>
+    <p>All third-party music, videos, photographs, characters and trademarks belong to their respective rights holders. Official sources are credited or linked wherever possible.</p>
+    <p>For copyright inquiries, please contact the creator via <a href="https://www.instagram.com/art_malinka_mrr?gwpx=dms1aDBnbnNxbTA3&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+    <p>Made with love for Stray Kids and Stay. ♡</p>
+  </dialog>
+  <dialog class="policy-dialog" id="privacy-policy" aria-labelledby="privacy-title">
+    <form method="dialog">
+      <button class="policy-close" aria-label="Close privacy notice" autofocus>×</button>
+    </form>
+    <h2 id="privacy-title">Privacy</h2>
+    <p>Chan’s Room is a static fan site. The site itself has no accounts, contact forms or purchases. The hosting provider may process basic connection information, such as your IP address, to serve and secure the site.</p>
+    <h3>Embedded media and external links</h3>
+    <p>When an embedded YouTube player loads, your browser connects to YouTube. YouTube may receive device and connection information and use cookies or similar technologies. External social and media links are governed by the privacy policies of the services you visit.</p>
+    <h3>Contact</h3>
+    <p>For privacy questions, message the creator on <a href="https://www.instagram.com/art_malinka_mrr?gwpx=dms1aDBnbnNxbTA3&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+  </dialog>
+</body>
+</html>

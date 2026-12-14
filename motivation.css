@@ -1,0 +1,278 @@
+.motivation {
+  position: relative;
+  isolation: isolate;
+  min-height: 1195px;
+  overflow: clip;
+  background: #101010;
+}
+
+.motivation h2 {
+  margin: 0;
+  color: #fff;
+  font: var(--heading-weight) var(--section-heading-size)/var(--section-heading-leading) var(--heading-font);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.motivation-gym,
+.motivation-gym-top,
+.motivation-light {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.motivation-gym {
+  top: 337px;
+}
+
+.motivation-gym-top,
+.motivation-light {
+  top: 232px;
+}
+
+.motivation-light {
+  height: 848px;
+  background: linear-gradient(#101010, #101010df 14%, #101010b5 44% 55%, #101010cc 79%, #101010);
+}
+
+.motivation-track {
+  position: absolute;
+  top: 180px;
+  inset-inline: 0;
+  display: flex;
+  /* Five cards and four gaps fit across the desktop canvas. */
+  gap: 22.5px;
+  margin: 0;
+  padding: 24px 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+.motivation-slide {
+  flex: 0 0 366px;
+  scroll-snap-align: start;
+}
+
+.motivation-slide:last-child {
+  scroll-snap-align: end;
+}
+
+.motivation-card {
+  position: relative;
+  aspect-ratio: 366 / 616;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0a0a10;
+  transition: box-shadow .22s ease;
+}
+
+.motivation-card:focus-within {
+  box-shadow: 0 0 22px #a26aff;
+}
+
+@media (hover: hover) {
+  .motivation-card:hover {
+    box-shadow: 0 0 22px #a26aff;
+  }
+}
+
+.motivation-card img,
+.motivation-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.motivation-card video,
+.motivation-play {
+  position: absolute;
+  inset: 0;
+}
+
+.motivation-play {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.motivation-play::before,
+.motivation-play::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity .2s ease;
+  content: "";
+}
+
+.motivation-play::before {
+  width: 76px;
+  height: 76px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #0b071bce;
+}
+
+.motivation-play::after {
+  width: 24px;
+  height: 30px;
+  margin-left: 2px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.motivation-play[data-playing]::after {
+  width: 22px;
+  height: 27px;
+  margin-left: 0;
+  clip-path: polygon(0 0, 33% 0, 33% 100%, 0 100%, 0 0, 67% 0, 100% 0, 100% 100%, 67% 100%, 67% 0);
+}
+
+.motivation-play:focus-visible {
+  outline: 3px solid #e4caff;
+  outline-offset: -5px;
+}
+
+.motivation-play:is(:hover, :focus-visible)::before,
+.motivation-play:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .motivation-play:not([data-playing])::before,
+  .motivation-play:not([data-playing])::after {
+    opacity: .9;
+  }
+}
+
+.motivation-nav {
+  position: absolute;
+  top: 872px;
+  left: 50%;
+  display: flex;
+  gap: 16px;
+  transform: translateX(-50%);
+}
+
+.motivation-nav button {
+  position: relative;
+  width: 71px;
+  height: 71px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.motivation-nav button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.motivation-nav button:focus-visible {
+  outline: 3px solid #e4caff;
+  outline-offset: 3px;
+}
+
+.motivation-nav img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.motivation-nav [data-motivation-step="1"] img {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
+.motivation-wolf {
+  position: absolute;
+  top: 462px;
+  left: 162px;
+  width: 383px;
+  height: 618px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.motivation-wolf-still {
+  display: block;
+}
+
+.motivation-wolf-motion {
+  position: absolute;
+  top: -7.79%;
+  left: 0;
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page:not(.ambient-paused) .motivation-wolf-motion {
+    display: block;
+  }
+
+  .page:not(.ambient-paused) .motivation-wolf-still {
+    display: none;
+  }
+}
+
+.motivation-quote {
+  position: absolute;
+  top: 890px;
+  left: 505px;
+  width: 325px;
+  padding: 16px 22px;
+  border: 1px solid #d4b4fb70;
+  border-radius: 20px;
+  background: #160f28e8;
+  color: #fff4ef;
+  font: 30px/1.25 var(--dialogue-font);
+}
+
+.motivation-quote::before {
+  position: absolute;
+  top: 23px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border: inherit;
+  border-top: 0;
+  border-right: 0;
+  background: #17102a;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.motivation-quote[data-changing] {
+  animation: motivation-reveal .3s ease-out both;
+}
+
+@keyframes motivation-reveal {
+  from { opacity: .2; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+.motivation-status {
+  position: absolute;
+  inset: 954px 440px auto 840px;
+  margin: 0;
+  color: #efdff8;
+  font: 22px/1.35 var(--dialogue-font);
+  text-align: center;
+}

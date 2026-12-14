@@ -1,0 +1,248 @@
+.music-trail {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1920 / 1323;
+  overflow: hidden;
+  background: #101010;
+}
+
+.music-trail h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding-top: 60px;
+  font: var(--heading-weight) var(--section-heading-size)/var(--section-heading-leading) var(--heading-font);
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.trail-board,
+.trail-cards,
+.trail-dust {
+  position: absolute;
+  top: calc(97 * var(--scene-px));
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.trail-board {
+  display: block;
+  height: auto;
+  mask-image: linear-gradient(#000 93%, transparent);
+  pointer-events: none;
+}
+
+.trail-garland {
+  inset: calc(134.64 * var(--scene-px)) 0 auto;
+  z-index: 3;
+  aspect-ratio: 1920 / 391;
+  pointer-events: none;
+}
+
+.trail-garland-lights {
+  position: absolute;
+  inset: 0;
+  opacity: .7;
+}
+
+.trail-dust {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.trail-dust span {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(4 * var(--scene-px));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe1aa;
+  box-shadow: 0 0 calc(8 * var(--scene-px)) calc(2 * var(--scene-px)) #ffc66b77;
+  opacity: .28;
+  animation: trail-drift 11s ease-in-out var(--phase) infinite;
+}
+
+.trail-dust span:nth-child(even) {
+  width: calc(3 * var(--scene-px));
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+@keyframes trail-drift {
+  0%, 100% { opacity: 0; transform: translate(calc(-15 * var(--scene-px)), calc(24 * var(--scene-px))); }
+  40% { opacity: .64; transform: translate(0, 0); }
+  73% { opacity: .34; transform: translate(calc(21 * var(--scene-px)), calc(-25 * var(--scene-px))); }
+}
+
+.ambient-paused .trail-dust span {
+  animation-play-state: paused;
+}
+
+.trail-cards {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trail-card {
+  position: absolute;
+  inset: var(--y) auto auto var(--x);
+  width: var(--w);
+  height: var(--h);
+  clip-path: var(--shape);
+  color: #fff8eb;
+  text-decoration: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: #ffda8955;
+}
+
+.trail-card::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(ellipse at 50% 50%, #ffd08b23, #ffce8908 84%),
+    url("assets/figma-trail-board.webp");
+  background-repeat: no-repeat;
+  background-size: 100% 100%, var(--board-size);
+  background-position: center, var(--board-position);
+  filter: brightness(1.7) saturate(1.1);
+  opacity: 0;
+  transition: opacity .23s ease-out;
+  content: "";
+}
+
+.trail-card[data-lit]::before,
+.trail-card:focus-visible::before,
+.trail-card:active::before {
+  opacity: 1;
+}
+
+@media (max-width: 800px) and (pointer: coarse) {
+  .trail-card::before {
+    background-image: radial-gradient(ellipse at 50% 50%, #ffd08b23, #ffce8908 84%),
+      url("assets/phone/figma-trail-board.webp");
+  }
+
+  .trail-card:not([data-lit]):not(:focus-visible):not(:active)::before {
+    content: none;
+  }
+}
+
+@media (hover: hover) {
+  .trail-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.trail-card-title,
+.trail-card-tracks {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.trail-wolf {
+  position: absolute;
+  z-index: 3;
+  top: calc(690 * var(--scene-px));
+  left: 10.206%;
+  width: calc(538 * var(--scene-px));
+  aspect-ratio: 577.553 / 811;
+  pointer-events: none;
+}
+
+.trail-wolf img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.trail-arm-slot {
+  position: absolute;
+  left: 67.954%;
+  top: 44.390%;
+  width: 32.046%;
+  aspect-ratio: 185.078 / 194.988;
+}
+
+.trail-arm {
+  --shoulder-x: 12%;
+  --shoulder-y: 85%;
+  --lens-x: 73%;
+  --lens-y: 16.5%;
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--arm-turn, 0deg));
+  transform-origin: var(--shoulder-x) var(--shoulder-y);
+  transition: transform .32s cubic-bezier(.22, .65, .34, 1);
+}
+
+.trail-arm img {
+  width: 100%;
+}
+
+.trail-body {
+  top: 52.695%;
+  left: 0;
+  width: 83.551%;
+}
+
+.trail-head {
+  top: 0;
+  left: 14.034%;
+  width: 75.199%;
+  transform: rotate(var(--head-turn, 0deg));
+  transform-origin: 60% 92%;
+  transition: transform .4s cubic-bezier(.22, .65, .34, 1);
+}
+
+.trail-beam {
+  position: absolute;
+  left: var(--lens-x);
+  top: var(--lens-y);
+  width: var(--beam-distance, 0px);
+  height: var(--beam-width, 0px);
+  clip-path: polygon(0 48%, 95% 0, 100% 50%, 95% 100%, 0 52%);
+  background: linear-gradient(90deg, #ffe7a8a8, #ffdca242 60%, #ffdc9d1f 87%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 36%, #000 64%, transparent);
+  transform: translateY(-50%) rotate(var(--beam-angle, 0deg));
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform .32s ease-out, width .32s ease-out, opacity .19s ease-out;
+}
+
+.trail-wolf[data-aiming] .trail-beam {
+  opacity: 1;
+}
+
+.music-trail::after {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0;
+  height: 135px;
+  background: linear-gradient(transparent, #101010);
+  pointer-events: none;
+  content: "";
+}
+
+.ambient-paused .trail-arm,
+.ambient-paused .trail-head,
+.ambient-paused .trail-beam {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail-dust span {
+    animation: none;
+  }
+
+  .trail-arm,
+  .trail-head,
+  .trail-beam,
+  .trail-card::before {
+    transition: none;
+  }
+}

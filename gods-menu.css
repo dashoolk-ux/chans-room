@@ -1,0 +1,280 @@
+.gods-menu {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1920 / 1530;
+  overflow: clip;
+  background: #101010;
+}
+
+.gods-menu h2 {
+  position: absolute;
+  inset: 78px 0 auto;
+  margin: 0;
+  color: #fff;
+  font: var(--heading-weight) var(--section-heading-size)/var(--section-heading-leading) var(--heading-font);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#gods-instructions {
+  position: absolute;
+  inset: 207px 0 auto;
+  margin: 0;
+  color: #d7cad4;
+  font: 22px/1.4 var(--dialogue-font);
+  text-align: center;
+}
+
+.gods-kitchen,
+.gods-kitchen-fade,
+.gods-wolf,
+.gods-table,
+.gods-table-fade {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.gods-kitchen {
+  top: calc(247 * var(--scene-px));
+  left: 0;
+  width: 100%;
+  height: calc(1114 * var(--scene-px));
+}
+
+.gods-kitchen-fade {
+  inset: calc(247 * var(--scene-px)) 0 auto;
+  height: calc(809 * var(--scene-px));
+  background: linear-gradient(#101010, transparent);
+}
+
+.gods-fireflies {
+  position: absolute;
+  inset: calc(247 * var(--scene-px)) 0 calc(407 * var(--scene-px));
+  pointer-events: none;
+}
+
+.gods-fireflies span {
+  position: absolute;
+  top: calc((var(--y) - 247) * var(--scene-px));
+  left: calc(var(--x) * var(--scene-px));
+  width: calc(7 * var(--scene-px));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff1bf;
+  box-shadow: 0 0 calc(12 * var(--scene-px)) calc(2 * var(--scene-px)) #ffc47b9c;
+  opacity: .32;
+  animation: kitchen-firefly 7.8s ease-in-out var(--phase) infinite;
+}
+
+.gods-fireflies span:nth-child(even) {
+  width: calc(5 * var(--scene-px));
+  background: #e9cbff;
+  box-shadow: 0 0 calc(11 * var(--scene-px)) calc(2 * var(--scene-px)) #d6a3ffbc;
+  animation-direction: reverse;
+}
+
+.ambient-paused .gods-fireflies span {
+  animation-play-state: paused;
+}
+
+@keyframes kitchen-firefly {
+  0%, 100% { opacity: .16; transform: translate(calc(-11 * var(--scene-px)), calc(5 * var(--scene-px))) scale(.65); }
+  47% { opacity: .86; transform: translate(calc(13 * var(--scene-px)), calc(-18 * var(--scene-px))) scale(1.1); }
+  73% { opacity: .34; transform: translate(calc(18 * var(--scene-px)), calc(-8 * var(--scene-px))) scale(.8); }
+}
+
+.gods-wolf {
+  top: calc(533 * var(--scene-px));
+  left: calc(579 * var(--scene-px));
+  width: calc(745 * var(--scene-px));
+  height: calc(745 * var(--scene-px));
+}
+
+.gods-table {
+  top: calc(1123 * var(--scene-px));
+  left: 0;
+  width: 100%;
+  height: calc(250 * var(--scene-px));
+}
+
+.gods-table-fade {
+  inset: calc(1174 * var(--scene-px)) 0 auto;
+  height: calc(199 * var(--scene-px));
+  background: linear-gradient(transparent, #101010);
+}
+
+.gods-dish {
+  position: absolute;
+  top: calc(var(--y) * var(--scene-px));
+  left: calc(var(--x) * var(--scene-px));
+  width: calc(var(--w) * var(--scene-px));
+  height: calc(var(--h) * var(--scene-px));
+  padding: 0;
+  border: 0;
+  border-radius: 30%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transform: translate(var(--drag-x, 0px), var(--drag-y, 0px));
+}
+
+.gods-dish img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: filter .18s ease-out;
+}
+
+.gods-dish[data-dragging],
+.gods-dish[aria-pressed="true"] {
+  z-index: 2;
+}
+
+.gods-dish[data-dragging] {
+  cursor: grabbing;
+}
+
+.gods-dish[aria-pressed="true"] img,
+.gods-dish:focus-visible img {
+  filter: drop-shadow(0 0 calc(12 * var(--scene-px)) #ffd488b0) drop-shadow(0 0 calc(29 * var(--scene-px)) #ffb360b0);
+}
+
+.gods-mouth {
+  position: absolute;
+  z-index: 1;
+  top: calc(844 * var(--scene-px));
+  left: calc(866 * var(--scene-px));
+  width: calc(197 * var(--scene-px));
+  height: calc(168 * var(--scene-px));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gods-mouth:disabled {
+  pointer-events: none;
+}
+
+.gods-mouth[data-drop-ready] {
+  background: radial-gradient(ellipse, #ffd29b42, transparent 70%);
+}
+
+.gods-speech {
+  position: absolute;
+  z-index: 1;
+  top: 458px;
+  left: 1092px;
+  width: 482px;
+  height: 297px;
+  background: url("assets/gods-menu/bubble-right.webp") center / 100% 100%;
+  color: #0d0d0d;
+  pointer-events: none;
+  animation: gods-reveal .26s ease-out both;
+}
+
+.gods-speech[data-side="left"] {
+  left: 323px;
+  background-image: url("assets/gods-menu/bubble-left.webp");
+}
+
+.gods-speech::after {
+  position: absolute;
+  top: 228.52px;
+  left: 55.5px;
+  width: 212.75px;
+  height: 145.98px;
+  background: url("assets/gods-menu/bubble-tail-right.webp") center / 100% 100%;
+  content: "";
+}
+
+.gods-speech[data-side="left"]::after {
+  left: 213.75px;
+  background-image: url("assets/gods-menu/bubble-tail-left.webp");
+}
+
+.gods-speech p {
+  position: relative;
+  z-index: 1;
+  width: 427px;
+  margin: var(--quote-top, 91px) auto 0;
+  font: var(--quote-size, 40px)/1.2 var(--dialogue-font);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.gods-popup {
+  position: absolute;
+  z-index: 3;
+  top: var(--popup-y);
+  left: var(--popup-x);
+  width: 641px;
+  height: 372px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #18111f;
+  box-shadow: 0 4px 31px #8a38f5;
+  animation: gods-reveal .26s ease-out both;
+}
+
+.gods-popup video,
+.gods-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gods-video-status {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 16px 20px;
+  background: #171123e8;
+  color: #fff3f8;
+  font: 22px/1.35 var(--dialogue-font);
+  text-align: center;
+}
+
+.gods-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #171123be;
+  cursor: pointer;
+}
+
+.gods-close:hover {
+  background: #171123;
+}
+
+.gods-dish:focus-visible,
+.gods-mouth:focus-visible,
+.gods-close:focus-visible {
+  outline: 3px solid #ffda99;
+  outline-offset: 5px;
+}
+
+.gods-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes gods-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
